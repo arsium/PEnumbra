@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="PEnumbra logo">
+  <title>PEnumbra</title>
+  <desc>A half-shadowed disc representing the penumbra — the boundary between full shadow (synthetic, off-disk) and full light (genuine, OS-loaded). PE magic bytes 4D 5A inscribed along the lower arc.</desc>
+
+  <defs>
+    <!-- Penumbra gradient: deep void on the left (umbra), smooth transition through
+         the grey band (penumbra proper), to illuminated metal on the right.
+         The mid-band is where the loaded module lives: fully real to ntdll,
+         fully synthetic to the analyst. -->
+    <linearGradient id="penumbraGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%"  stop-color="#070912"/>
+      <stop offset="22%" stop-color="#0e1322"/>
+      <stop offset="44%" stop-color="#262d44"/>
+      <stop offset="58%" stop-color="#5a6788"/>
+      <stop offset="78%" stop-color="#b7c2d8"/>
+      <stop offset="100%" stop-color="#eef1f7"/>
+    </linearGradient>
+
+    <!-- Outer rim glow, very subtle -->
+    <radialGradient id="rimGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="80%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.55"/>
+    </radialGradient>
+
+    <!-- Subtle inner shadow for depth on the dark half -->
+    <radialGradient id="innerShade" cx="35%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Accent: a thin highlight crescent on the bright limb -->
+    <linearGradient id="limbHighlight" x1="100%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="40%" stop-color="#ffffff" stop-opacity="0.0"/>
+    </linearGradient>
+
+    <!-- A path along the lower arc of the disc for the PE bytes to follow -->
+    <path id="lowerArc"
+          d="M 96 256 A 160 160 0 0 0 416 256"
+          fill="none"/>
+  </defs>
+
+  <!-- Background canvas -->
+  <rect width="512" height="512" fill="#0b0d18"/>
+
+  <!-- The disc -->
+  <g>
+    <circle cx="256" cy="256" r="200" fill="url(#penumbraGrad)"/>
+    <circle cx="256" cy="256" r="200" fill="url(#innerShade)"/>
+    <!-- Bright-limb crescent highlight on the right edge -->
+    <circle cx="256" cy="256" r="200" fill="url(#limbHighlight)"/>
+    <!-- Outer rim feather to soften the silhouette -->
+    <circle cx="256" cy="256" r="200" fill="url(#rimGlow)"/>
+    <!-- Crisp outer ring -->
+    <circle cx="256" cy="256" r="200" fill="none" stroke="#1d2238" stroke-width="2"/>
+  </g>
+
+  <!-- PE magic bytes inscribed along the lower arc — the underlying file-format
+       reference, made visible only on careful inspection. -->
+  <text font-family="Consolas, 'Courier New', monospace" font-size="22" letter-spacing="6"
+        fill="#8fa3c8" fill-opacity="0.55">
+    <textPath href="#lowerArc" startOffset="50%" text-anchor="middle">
+      4D 5A 90 00 . 03 00 00 00
+    </textPath>
+  </text>
+
+  <!-- Central PE wordmark: positioned at the penumbra mid-band so the left
+       letter sits in shadow and the right letter sits in light. Slight bold,
+       monospaced, large. -->
+  <g font-family="Consolas, 'SF Mono', 'Courier New', monospace"
+     font-weight="700"
+     font-size="200"
+     text-anchor="middle"
+     dominant-baseline="central">
+    <!-- Subtle drop-shadow halo behind the letters -->
+    <text x="256" y="262" fill="#000" fill-opacity="0.45" filter="blur(2px)">PE</text>
+    <!-- The letters themselves: split colour, so 'P' reads white-on-dark and
+         'E' reads dark-on-light. -->
+    <text x="200" y="260" fill="#ecf0f7">P</text>
+    <text x="312" y="260" fill="#0b0d18">E</text>
+  </g>
+
+  <!-- Footer wordmark -->
+  <text x="256" y="490" font-family="'Inter', 'Segoe UI', 'Helvetica Neue', sans-serif"
+        font-size="28" font-weight="600" letter-spacing="8"
+        text-anchor="middle" fill="#a8b3cf" fill-opacity="0.85">
+    PEnumbra
+  </text>
+</svg>

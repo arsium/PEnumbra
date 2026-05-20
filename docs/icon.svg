@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="PEnumbra icon">
+  <title>PEnumbra icon</title>
+
+  <defs>
+    <linearGradient id="penumbraGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%"  stop-color="#070912"/>
+      <stop offset="22%" stop-color="#0e1322"/>
+      <stop offset="44%" stop-color="#262d44"/>
+      <stop offset="58%" stop-color="#5a6788"/>
+      <stop offset="78%" stop-color="#b7c2d8"/>
+      <stop offset="100%" stop-color="#eef1f7"/>
+    </linearGradient>
+    <radialGradient id="innerShade" cx="35%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="limbHighlight" x1="100%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="40%" stop-color="#ffffff" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#0b0d18" rx="80"/>
+
+  <g>
+    <circle cx="256" cy="256" r="200" fill="url(#penumbraGrad)"/>
+    <circle cx="256" cy="256" r="200" fill="url(#innerShade)"/>
+    <circle cx="256" cy="256" r="200" fill="url(#limbHighlight)"/>
+    <circle cx="256" cy="256" r="200" fill="none" stroke="#1d2238" stroke-width="2"/>
+  </g>
+
+  <g font-family="Consolas, 'SF Mono', 'Courier New', monospace"
+     font-weight="700"
+     font-size="220"
+     text-anchor="middle"
+     dominant-baseline="central">
+    <text x="256" y="266" fill="#000" fill-opacity="0.45" filter="blur(2px)">PE</text>
+    <text x="200" y="264" fill="#ecf0f7">P</text>
+    <text x="312" y="264" fill="#0b0d18">E</text>
+  </g>
+</svg>
