@@ -189,7 +189,7 @@ MIT. See LICENSE.
 
 ## Acknowledgments
 
-- The [GH-Injector-Library](https://github.com/Broihon/GH-Injector-Library) project — their PDB-based approach to resolving `LdrpHandleTlsData` and friends inspired our pattern-scan equivalent.
+- The [GH-Injector-Library](https://github.com/Broihon/GH-Injector-Library) project — their PDB-based approach to resolving `LdrpHandleTlsData` and inspired our pattern-scan equivalent.
 - Binary Ninja's PDB symbol integration — made the reverse-engineering effort tractable.
 - The .NET runtime team's [docs and issue replies](https://github.com/dotnet/runtime/issues/66546) on NativeAOT DLL initialization constraints.
 
@@ -198,5 +198,3 @@ MIT. See LICENSE.
 ## Status
 
 Working as of Win10 19041.4522 and Win11 24H2. If a future Windows update breaks pattern matching, the diagnostic procedure is in NTDLL_INTERNALS_NOTES.md → "Cross-version pattern drift discovered".
-
-Issues / PRs welcome.
